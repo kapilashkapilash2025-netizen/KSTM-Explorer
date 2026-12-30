@@ -33,7 +33,7 @@ export default function EmergencyPage() {
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
 
   const topHotlines = useMemo(
-    () => emergencyContacts.filter((c) => ['110', '119', '111'].includes(c.phone)),
+    () => emergencyContacts.filter((c) => ['1990', '119', '110'].includes(c.phone)),
     []
   );
 
@@ -153,8 +153,8 @@ export default function EmergencyPage() {
             </button>
           </div>
 
-          <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm">
-            <h3 className="font-bold text-lg text-gray-900 mb-4" id="safety">
+          <div className="bg-card rounded-3xl border border-border p-6 shadow-sm">
+            <h3 className="font-bold text-lg text-foreground mb-4" id="safety">
               Quick Safety Actions
             </h3>
             <div className="space-y-3">
@@ -214,8 +214,8 @@ export default function EmergencyPage() {
         </div>
 
         <div className="lg:col-span-2 space-y-8">
-          <div className="bg-white rounded-3xl border border-gray-100 p-6 sm:p-8 shadow-sm">
-            <h3 className="font-bold text-xl text-gray-900 mb-4">Priority Hotlines (24/7)</h3>
+          <div className="bg-card rounded-3xl border border-border p-6 sm:p-8 shadow-sm">
+            <h3 className="font-bold text-xl text-foreground mb-4">Priority Hotlines (24/7)</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
               {topHotlines.map((contact) => (
                 <a
@@ -229,7 +229,7 @@ export default function EmergencyPage() {
               ))}
             </div>
 
-            <h3 className="font-bold text-xl text-gray-900 mb-6">All Emergency Contacts</h3>
+            <h3 className="font-bold text-xl text-foreground mb-6">All Emergency Contacts</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {emergencyContacts.map((contact) => {
                 const Icon = getIconForType(contact.type);
@@ -237,15 +237,15 @@ export default function EmergencyPage() {
                 return (
                   <div
                     key={contact.id}
-                    className="border border-gray-100 rounded-2xl p-5 hover:border-primary-200 transition-colors bg-gray-50/50"
+                    className="border border-border rounded-2xl p-5 hover:border-primary-200 transition-colors bg-muted"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center shrink-0 text-primary-600">
+                      <div className="w-12 h-12 bg-card rounded-xl shadow-sm border border-border flex items-center justify-center shrink-0 text-primary-600">
                         <Icon className="w-6 h-6" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-gray-900 text-base mb-1 truncate">{contact.title}</h4>
-                        <p className="text-xs text-gray-500 mb-3 line-clamp-2">{contact.description}</p>
+                        <h4 className="font-bold text-foreground text-base mb-1 truncate">{contact.title}</h4>
+                        <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{contact.description}</p>
                         <div className="flex flex-wrap gap-2">
                           <a
                             href={`tel:${contact.phone}`}
@@ -255,7 +255,7 @@ export default function EmergencyPage() {
                           </a>
                           <button
                             onClick={() => copyPhone(contact.phone)}
-                            className="inline-flex items-center gap-1.5 bg-white border border-gray-200 hover:border-primary-300 px-3 py-1.5 rounded-lg text-sm font-semibold text-gray-700"
+                            className="inline-flex items-center gap-1.5 bg-card border border-border hover:border-primary-300 px-3 py-1.5 rounded-lg text-sm font-semibold text-foreground"
                           >
                             {isCopied ? <CheckCircle2 className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />} {isCopied ? 'Copied' : 'Copy'}
                           </button>
@@ -294,7 +294,7 @@ export default function EmergencyPage() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white w-full max-w-md rounded-3xl overflow-hidden relative z-10 shadow-2xl"
+              className="bg-card w-full max-w-md rounded-3xl overflow-hidden relative z-10 shadow-2xl"
             >
               <div className="bg-red-600 p-6 text-center text-white relative">
                 <button
@@ -303,23 +303,23 @@ export default function EmergencyPage() {
                 >
                   <X className="w-4 h-4" />
                 </button>
-                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg overflow-hidden border-2 border-white/50">
+                <div className="w-16 h-16 bg-card rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg overflow-hidden border-2 border-white/50">
                   <Image src="/logo.png" alt="Logo" width={64} height={64} className="w-full h-full object-cover" />
                 </div>
                 <h2 className="text-2xl font-bold">Emergency Request</h2>
               </div>
 
               <div className="p-6">
-                <p className="text-gray-700 font-medium text-center mb-6">
+                <p className="text-foreground font-medium text-center mb-6">
                   Quickly call hotline or share emergency message with your live location.
                 </p>
 
-                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 mb-4">
-                  <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Current Location</h4>
-                  {geoState === 'loading' && <div className="text-sm text-gray-500 italic">Locating device...</div>}
+                <div className="bg-muted rounded-xl p-4 border border-border mb-4">
+                  <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">Current Location</h4>
+                  {geoState === 'loading' && <div className="text-sm text-muted-foreground italic">Locating device...</div>}
                   {geoState === 'error' && <div className="text-sm text-red-600">{geoError}</div>}
                   {location && (
-                    <div className="flex items-center gap-2 text-gray-900 font-mono text-sm">
+                    <div className="flex items-center gap-2 text-foreground font-mono text-sm">
                       <MapPin className="w-4 h-4 text-primary-600" />
                       {location.lat.toFixed(6)}, {location.lng.toFixed(6)}
                     </div>
@@ -328,13 +328,13 @@ export default function EmergencyPage() {
 
                 <div className="grid grid-cols-2 gap-3 mb-3">
                   <a href="tel:119" className="py-3 rounded-xl font-bold text-white bg-gray-900 hover:bg-black transition-colors text-center">Call 119</a>
-                  <a href="tel:110" className="py-3 rounded-xl font-bold text-white bg-red-600 hover:bg-red-700 transition-colors text-center">Call 110</a>
+                  <a href="tel:1990" className="py-3 rounded-xl font-bold text-white bg-red-600 hover:bg-red-700 transition-colors text-center">Call 1990</a>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     onClick={() => setShowSOSModal(false)}
-                    className="py-3 rounded-xl font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
+                    className="py-3 rounded-xl font-bold text-foreground bg-muted hover:bg-muted transition-colors"
                   >
                     Cancel
                   </button>

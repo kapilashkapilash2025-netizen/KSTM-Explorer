@@ -10,9 +10,12 @@ export interface Place {
   category: PlaceCategory;
   description: string;
   image: string;
-  rating: number;
+  rating?: number;
+  imageCredit?: string;
+  imageSource?: string;
   bestTimeToVisit: string;
   nearbyAttractions: string[];
+  approximateLocation?: boolean;
   tags: string[];
   latitude: number;
   longitude: number;

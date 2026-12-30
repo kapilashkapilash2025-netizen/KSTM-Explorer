@@ -3,6 +3,7 @@
 import React from 'react';
 import SectionHeader from '@/components/common/SectionHeader';
 import { provinces } from '@/data/provinces';
+import { places } from '@/data/places';
 import { MapPin, ArrowRight, Compass } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
@@ -50,7 +51,7 @@ export default function ProvincesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="glass-panel rounded-3xl overflow-hidden border border-primary-900/40 shadow-[0_8px_28px_rgba(1,8,18,0.55)] group flex flex-col h-full"
+            className="glass-panel rounded-3xl overflow-hidden border border-border  group flex flex-col h-full"
           >
             <div className="relative h-56 w-full overflow-hidden shrink-0">
               <Image
@@ -65,9 +66,9 @@ export default function ProvincesPage() {
               
               <div className="absolute bottom-4 left-4 right-4">
                 <h2 className="text-2xl font-bold text-white mb-1">{province.name}</h2>
-                <div className="flex items-center gap-1.5 text-sky-100 text-sm font-medium">
+                <div className="flex items-center gap-1.5 text-white text-sm font-medium">
                   <MapPin className="w-4 h-4 text-primary-400" />
-                  <span>{province.placeCount} {t('popularPlaces')}</span>
+                  <span>{places.filter((p) => p.province === province.name).length} {t('popularPlaces')}</span>
                 </div>
               </div>
             </div>
@@ -79,7 +80,7 @@ export default function ProvincesPage() {
               
               <div className="pt-4 border-t border-border mt-auto">
                 <Link 
-                  href="/places"
+                  href={`/places/?province=${encodeURIComponent(province.name)}`}
                   className="flex items-center justify-between w-full group/btn"
                 >
                   <span className="font-bold text-primary-700 group-hover/btn:text-primary-800 transition-colors">
@@ -95,12 +96,12 @@ export default function ProvincesPage() {
         ))}
       </div>
 
-      <div className="mt-12 glass-panel rounded-3xl p-8 border border-primary-900/40 flex flex-col md:flex-row items-center gap-8 justify-between neon-glow">
+      <div className="mt-12 glass-panel rounded-3xl p-8 border border-border flex flex-col md:flex-row items-center gap-8 justify-between neon-glow">
         <div>
           <h3 className="text-xl font-bold text-primary-200 mb-2 flex items-center gap-2">
             <Compass className="w-6 h-6 text-primary-700" /> {t('notSureStart')}
           </h3>
-          <p className="text-primary-100 text-sm max-w-lg">
+          <p className="text-white text-sm max-w-lg">
             {t('plannerHint')}
           </p>
         </div>

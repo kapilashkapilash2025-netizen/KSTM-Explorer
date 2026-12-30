@@ -7,7 +7,7 @@ import PlaceCard from '@/components/places/PlaceCard';
 import PlaceDetailsPanel from '@/components/places/PlaceDetailsPanel';
 import SriLankaMap from '@/components/places/SriLankaMap';
 import SectionHeader from '@/components/common/SectionHeader';
-import { Filter, Map as MapIcon, Grid, ChevronDown } from 'lucide-react';
+import { Filter, Map as MapIcon, Grid } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import Link from 'next/link';
@@ -38,7 +38,7 @@ export default function Home() {
     <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
       
       {/* Hero Section - Friendly Student Style */}
-      <div className="bg-gradient-to-r from-[#07182d] via-[#0a2a4a] to-[#08345d] rounded-3xl p-8 sm:p-12 mb-8 text-white relative overflow-hidden border border-primary-700/60 neon-glow">
+      <div className="hero-banner bg-gradient-to-r from-[#045a7b] via-[#0077a3] to-[#0096c7] rounded-3xl p-8 sm:p-12 mb-8 text-white relative overflow-hidden shadow-xl">
         <div className="relative z-10 max-w-2xl">
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
@@ -58,7 +58,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-primary-50 text-lg mb-8 opacity-90"
+            className="text-white text-lg mb-8 opacity-90"
           >
             Explore amazing places, plan your trip and create unforgettable memories with your smart assistant.
           </motion.p>
@@ -68,13 +68,13 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="flex flex-wrap gap-3"
           >
-            <Link href="/trip-planner" className="bg-white/10 backdrop-blur text-primary-100 px-6 py-3 rounded-full font-bold hover:bg-white/20 transition-all duration-300 active:scale-95 border border-primary-300/40 hover:shadow-[0_0_16px_rgba(56,189,248,0.35)]">
+            <Link href="/trip-planner" className="bg-white/10 backdrop-blur text-white px-6 py-3 rounded-full font-bold hover:bg-white/20 transition-all duration-300 active:scale-95 border border-primary-300/40 hover:shadow-lg">
               {t('tripPlanner')}
             </Link>
             <button
               type="button"
               onClick={scrollToDiscover}
-              className="bg-primary-500/90 text-white border border-primary-300/60 px-6 py-3 rounded-full font-bold hover:bg-primary-400 transition-all duration-300 active:scale-95 neon-glow"
+              className="bg-white text-[#045a7b] px-6 py-3 rounded-full font-bold hover:bg-[#ebfaff] transition-all duration-300 active:scale-95"
             >
               {t('discoverPlaces')}
             </button>
@@ -83,8 +83,8 @@ export default function Home() {
         
         {/* Decorative background elements */}
         <div className="absolute right-0 top-0 w-1/2 h-full opacity-30 pointer-events-none">
-          <div className="absolute right-10 top-10 w-64 h-64 bg-cyan-300 rounded-full blur-3xl opacity-25"></div>
-          <div className="absolute right-40 bottom-10 w-48 h-48 bg-sky-400 rounded-full blur-3xl opacity-25"></div>
+          <div className="absolute right-10 top-10 w-64 h-64 bg-sky-200 rounded-full blur-3xl opacity-25"></div>
+          <div className="absolute right-40 bottom-10 w-48 h-48 bg-cyan-300 rounded-full blur-3xl opacity-25"></div>
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export default function Home() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${
                   activeCategory === cat 
-                    ? 'bg-primary-600 text-white shadow-[0_0_18px_rgba(56,189,248,0.35)]' 
+                    ? 'nav-active bg-primary-600 text-white shadow-lg' 
                     : 'bg-card text-muted-foreground border border-border hover:border-primary-300 hover:text-primary-300'
                 }`}
               >
@@ -110,11 +110,10 @@ export default function Home() {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <button className="flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-full text-sm font-medium text-foreground hover:bg-muted transition-all duration-300 hover:shadow-[0_0_12px_rgba(56,189,248,0.25)]">
+          <Link href="/places" className="flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-full text-sm font-medium text-foreground hover:bg-muted transition-all duration-300 hover:shadow-lg">
             <Filter className="w-4 h-4" />
             {t('filters')}
-            <ChevronDown className="w-4 h-4 text-muted-foreground" />
-          </button>
+            </Link>
           <div className="flex bg-muted p-1 rounded-full border border-border">
             <button 
               onClick={() => setViewMode('grid')}
@@ -159,7 +158,7 @@ export default function Home() {
             />
           </div>
           <div className="w-full lg:w-1/3 h-full overflow-y-auto pr-2 space-y-4">
-            <h3 className="font-bold text-lg text-gray-900 mb-4 sticky top-0 bg-[#f8fafc] py-2 z-10">{t('placesOnMap')}</h3>
+            <h3 className="font-bold text-lg text-foreground mb-4 sticky top-0 bg-background py-2 z-10">{t('placesOnMap')}</h3>
             {filteredPlaces.map((place) => (
               <PlaceCard 
                 key={place.id} 

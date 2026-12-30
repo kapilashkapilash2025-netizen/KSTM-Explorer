@@ -97,7 +97,7 @@ export default function FavouritesPage() {
             </div>
             <h3 className="text-lg font-bold text-foreground mb-2">No saved places yet</h3>
             <p className="text-muted-foreground max-w-md mx-auto mb-6 px-4">Explore the beautiful destinations in Sri Lanka and tap the heart icon to save them here.</p>
-            <Link href="/places" className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-bold transition-all hover:opacity-90 active:scale-95 shadow-lg shadow-primary/20">
+            <Link href="/places" className="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-bold transition-all hover:opacity-90 active:scale-95 shadow-lg shadow-primary/20">
               Explore Places <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -118,7 +118,7 @@ export default function FavouritesPage() {
             </div>
             <h3 className="text-lg font-bold text-foreground mb-2">No saved hotels yet</h3>
             <p className="text-muted-foreground max-w-md mx-auto mb-6 px-4">Find the perfect stay for your trip and tap the heart icon to save it here.</p>
-            <Link href="/hotels" className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-bold transition-all hover:opacity-90 active:scale-95 shadow-lg shadow-primary/20">
+            <Link href="/hotels" className="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-bold transition-all hover:opacity-90 active:scale-95 shadow-lg shadow-primary/20">
               Explore Hotels <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

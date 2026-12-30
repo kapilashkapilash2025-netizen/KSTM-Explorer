@@ -32,12 +32,13 @@ export default function SriLankaMap({ className = '', onMarkerClick, places = []
         <h4 className="text-[10px] uppercase tracking-widest font-bold text-foreground opacity-60 mb-2">Categories</h4>
         <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
           {[
-            { name: 'Nature', color: 'bg-[#22c55e]' },
+            { name: 'Nature', color: 'bg-[#16a34a]' },
             { name: 'Beach', color: 'bg-[#3b82f6]' },
             { name: 'Culture', color: 'bg-[#f59e0b]' },
             { name: 'Wildlife', color: 'bg-[#8b5cf6]' },
             { name: 'Adventure', color: 'bg-[#ec4899]' },
             { name: 'Religious', color: 'bg-[#10b981]' },
+            { name: 'City', color: 'bg-[#6b7280]' },
           ].map((cat) => (
             <div key={cat.name} className="flex items-center gap-2 text-[10px] font-bold text-foreground">
               <div className={`w-2 h-2 ${cat.color} rounded-full`}></div>

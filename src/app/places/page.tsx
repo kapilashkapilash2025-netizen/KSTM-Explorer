@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { places } from '@/data/places';
 import { provinces } from '@/data/provinces';
 import { Place, PlaceCategory } from '@/lib/types';
@@ -16,8 +17,24 @@ const categories: (PlaceCategory | 'All')[] = [
 ];
 
 export default function PlacesPage() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedProvince, setSelectedProvince] = useState<string>('All');
+  return (
+    <Suspense>
+      <PlacesFromUrl />
+    </Suspense>
+  );
+}
+
+function PlacesFromUrl() {
+  const params = useSearchParams();
+  const query = params.get('q') ?? '';
+  const province = params.get('province') ?? 'All';
+  // key: a new top-bar search resets the page's own search box
+  return <PlacesBrowser key={`${query}|${province}`} initialQuery={query} initialProvince={province} />;
+}
+
+function PlacesBrowser({ initialQuery, initialProvince }: { initialQuery: string; initialProvince: string }) {
+  const [searchTerm, setSearchTerm] = useState(initialQuery);
+  const [selectedProvince, setSelectedProvince] = useState<string>(initialProvince);
   const [selectedCategory, setSelectedCategory] = useState<PlaceCategory | 'All'>('All');
   const [sortBy, setSortBy] = useState<'rating' | 'name'>('rating');
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
@@ -36,16 +53,16 @@ export default function PlacesPage() {
       />
 
       {/* Search and Filters Bar */}
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 mb-8 flex flex-col lg:flex-row gap-4">
+      <div className="bg-card p-4 rounded-2xl shadow-sm border border-border mb-8 flex flex-col lg:flex-row gap-4">
         
         <div className="relative flex-1">
-          <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input 
             type="text" 
             placeholder="Search by name or district..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+            className="w-full pl-12 pr-4 py-3 bg-muted border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
           />
         </div>
 
@@ -53,7 +70,7 @@ export default function PlacesPage() {
           <select 
             value={selectedProvince}
             onChange={(e) => setSelectedProvince(e.target.value)}
-            className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 min-w-[160px]"
+            className="px-4 py-3 bg-muted border border-border rounded-xl text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary-500 min-w-[160px]"
           >
             <option value="All">All Provinces</option>
             {provinces.map(prov => (
@@ -64,7 +81,7 @@ export default function PlacesPage() {
           <select 
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value as PlaceCategory | 'All')}
-            className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 min-w-[140px]"
+            className="px-4 py-3 bg-muted border border-border rounded-xl text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary-500 min-w-[140px]"
           >
             {categories.map(cat => (
               <option key={cat} value={cat}>{cat}</option>
@@ -74,23 +91,23 @@ export default function PlacesPage() {
           <select 
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'rating' | 'name')}
-            className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 min-w-[140px]"
+            className="px-4 py-3 bg-muted border border-border rounded-xl text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary-500 min-w-[140px]"
           >
-            <option value="rating">Sort by Rating</option>
+            <option value="rating">Featured</option>
             <option value="name">Sort by Name</option>
           </select>
         </div>
 
-        <div className="flex bg-gray-100 p-1 rounded-xl shrink-0">
+        <div className="flex bg-muted p-1 rounded-xl shrink-0">
           <button 
             onClick={() => setViewMode('grid')}
-            className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-bold transition-all ${viewMode === 'grid' ? 'bg-white shadow-sm text-primary-600' : 'text-gray-500 hover:text-gray-700'}`}
+            className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-bold transition-all ${viewMode === 'grid' ? 'bg-card shadow-sm text-primary-600' : 'text-muted-foreground hover:text-foreground'}`}
           >
             <Grid className="w-4 h-4" /> Grid
           </button>
           <button 
             onClick={() => setViewMode('map')}
-            className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-bold transition-all ${viewMode === 'map' ? 'bg-white shadow-sm text-primary-600' : 'text-gray-500 hover:text-gray-700'}`}
+            className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-bold transition-all ${viewMode === 'map' ? 'bg-card shadow-sm text-primary-600' : 'text-muted-foreground hover:text-foreground'}`}
           >
             <MapIcon className="w-4 h-4" /> Map
           </button>
@@ -98,7 +115,7 @@ export default function PlacesPage() {
       </div>
 
       {/* Results Count */}
-      <div className="mb-6 flex items-center gap-2 text-sm text-gray-600 font-medium">
+      <div className="mb-6 flex items-center gap-2 text-sm text-muted-foreground font-medium">
         <Filter className="w-4 h-4" />
         Showing {filteredPlaces.length} places
       </div>
@@ -116,12 +133,12 @@ export default function PlacesPage() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-20 bg-white rounded-3xl border border-dashed border-gray-300">
-            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Search className="w-8 h-8 text-gray-400" />
+          <div className="text-center py-20 bg-card rounded-3xl border border-dashed border-border">
+            <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-8 h-8 text-muted-foreground" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 mb-2">No places found</h3>
-            <p className="text-gray-500">Try adjusting your search or filters to find what you&apos;re looking for.</p>
+            <h3 className="text-lg font-bold text-foreground mb-2">No places found</h3>
+            <p className="text-muted-foreground">Try adjusting your search or filters to find what you&apos;re looking for.</p>
             <button 
               onClick={() => {
                 setSearchTerm('');
@@ -144,9 +161,9 @@ export default function PlacesPage() {
             />
           </div>
           <div className="w-full lg:w-80 h-full overflow-y-auto space-y-4 pr-2">
-            <h3 className="font-bold text-gray-900 mb-4 sticky top-0 bg-[#f8fafc] py-2 z-10 flex items-center justify-between">
+            <h3 className="font-bold text-foreground mb-4 sticky top-0 bg-background py-2 z-10 flex items-center justify-between">
               <span>Map Locations</span>
-              <span className="text-xs bg-gray-200 px-2 py-1 rounded-full">{filteredPlaces.length}</span>
+              <span className="text-xs bg-muted px-2 py-1 rounded-full">{filteredPlaces.length}</span>
             </h3>
             {filteredPlaces.map((place) => (
               <PlaceCard 

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { loginWithGoogle } from '@/lib/googleAuth';
+import { registerWithEmail } from '@/lib/emailAuth';
 import Link from 'next/link';
 import { Mail, Lock, User, ArrowRight } from 'lucide-react';
 import AppCredit from '@/components/common/AppCredit';
@@ -41,7 +42,7 @@ export default function RegisterPage() {
     }
   };
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !email || !password || !confirmPassword) {
       setError('Please fill in all fields.');
@@ -52,27 +53,24 @@ export default function RegisterPage() {
       return;
     }
 
-    // Mock Register & Login
-    const mockUser = {
-      id: 'usr_' + Date.now(),
-      fullName: fullName,
-      email: email,
-      role: 'user'
-    };
-    
-    localStorage.setItem('userSession', JSON.stringify(mockUser));
-    window.location.href = '/dashboard';
+    try {
+      const user = await registerWithEmail(fullName, email, password);
+      localStorage.setItem('userSession', JSON.stringify(user));
+      window.location.href = '/dashboard';
+    } catch (err) {
+      setError((err as Error).message);
+    }
   };
 
   return (
     <div className="min-h-[80vh] flex flex-col justify-center items-center px-4 py-12">
-      <div className="w-full max-w-md bg-white p-8 rounded-3xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] border border-gray-100">
+      <div className="w-full max-w-md bg-card p-8 rounded-3xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] border border-border">
         <div className="text-center mb-8">
           <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center mx-auto mb-4 shadow-xl border-4 border-white">
             <Image src="/logo.png" alt="Sri Lanka Tourist Explorer" width={96} height={96} className="w-full h-full object-cover" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Create Account</h1>
-          <p className="text-gray-500 text-sm mt-1">Join Sri Lanka Travel Explorer today</p>
+          <h1 className="text-2xl font-bold text-foreground">Create Account</h1>
+          <p className="text-muted-foreground text-sm mt-1">Join Sri Lanka Travel Explorer today</p>
         </div>
 
         {error && (
@@ -83,57 +81,57 @@ export default function RegisterPage() {
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+            <label className="block text-sm font-semibold text-foreground mb-2">Full Name</label>
             <div className="relative">
-              <User className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <User className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input 
                 type="text" 
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="John Doe"
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-muted border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+            <label className="block text-sm font-semibold text-foreground mb-2">Email Address</label>
             <div className="relative">
-              <Mail className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Mail className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input 
                 type="email" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="hello@example.com"
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-muted border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+            <label className="block text-sm font-semibold text-foreground mb-2">Password</label>
             <div className="relative">
-              <Lock className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Lock className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input 
                 type="password" 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-muted border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Confirm Password</label>
+            <label className="block text-sm font-semibold text-foreground mb-2">Confirm Password</label>
             <div className="relative">
-              <Lock className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Lock className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input 
                 type="password" 
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-muted border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
               />
             </div>
           </div>
@@ -147,16 +145,16 @@ export default function RegisterPage() {
         </form>
 
         <div className="mt-6 flex items-center justify-between">
-          <hr className="w-full border-gray-200" />
-          <span className="px-4 text-xs font-medium text-gray-500 uppercase tracking-wider">Or</span>
-          <hr className="w-full border-gray-200" />
+          <hr className="w-full border-border" />
+          <span className="px-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Or</span>
+          <hr className="w-full border-border" />
         </div>
 
         <button
           type="button"
           onClick={handleGoogleLogin}
           disabled={isGoogleLoading}
-          className="w-full mt-6 flex items-center justify-center gap-2 bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 py-3.5 rounded-xl font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full mt-6 flex items-center justify-center gap-2 bg-card border border-border text-foreground hover:bg-muted py-3.5 rounded-xl font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -167,7 +165,7 @@ export default function RegisterPage() {
           {isGoogleLoading ? 'Connecting to Google...' : 'Continue with Google'}
         </button>
 
-        <p className="mt-8 text-center text-sm text-gray-600">
+        <p className="mt-8 text-center text-sm text-muted-foreground">
           Already have an account?{' '}
           <Link href="/login" className="font-bold text-primary-600 hover:text-primary-700 hover:underline">
             Sign In here

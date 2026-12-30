@@ -1,7 +1,9 @@
 'use client';
 
+import { directionsUrl } from '@/lib/maps';
 import React from 'react';
 import { Place } from '@/lib/types';
+import { places } from '@/data/places';
 import { X, MapPin, Star, Calendar, Navigation, Heart, Info, Tag } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -38,8 +40,12 @@ export default function PlaceDetailsPanel({ place, onClose }: PlaceDetailsPanelP
 
   const openDirections = () => {
     if (!place) return;
-    window.open(`https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`, '_blank');
+    window.open(directionsUrl(place), '_blank');
   };
+
+  const sameDistrict = place
+    ? places.filter((p) => p.district === place.district && p.id !== place.id).slice(0, 4)
+    : [];
 
   return (
     <AnimatePresence>
@@ -80,10 +86,12 @@ export default function PlaceDetailsPanel({ place, onClose }: PlaceDetailsPanelP
                 <span className="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded">
                   {place.category}
                 </span>
-                <span className="flex items-center gap-1 text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded">
-                  <Star className="w-3 h-3 fill-primary" />
-                  {place.rating}
-                </span>
+                {place.rating !== undefined && (
+                  <span className="flex items-center gap-1 text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded">
+                    <Star className="w-3 h-3 fill-primary" />
+                    {place.rating}
+                  </span>
+                )}
               </div>
 
               <h2 className="text-2xl font-bold text-foreground mb-2 leading-tight">{place.name}</h2>
@@ -121,21 +129,31 @@ export default function PlaceDetailsPanel({ place, onClose }: PlaceDetailsPanelP
                   <p className="text-muted-foreground text-sm">
                     {place.bestTimeToVisit}
                   </p>
+                  {'imageCredit' in place && place.imageCredit && (
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      Photo:{' '}
+                      <a href={place.imageSource} target="_blank" rel="noopener noreferrer" className="underline">
+                        {place.imageCredit}
+                      </a>
+                    </p>
+                  )}
                 </div>
 
-                <div>
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-3 uppercase tracking-wide">
-                    <MapPin className="w-4 h-4 text-primary" /> Nearby Attractions
-                  </h3>
-                  <ul className="space-y-2">
-                    {place.nearbyAttractions.map((attr, i) => (
-                      <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground bg-muted p-2 rounded-lg border border-border">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary/60"></div>
-                        {attr}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {sameDistrict.length > 0 && (
+                  <div>
+                    <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-3 uppercase tracking-wide">
+                      <MapPin className="w-4 h-4 text-primary" /> More in {place.district}
+                    </h3>
+                    <ul className="space-y-2">
+                      {sameDistrict.map((other) => (
+                        <li key={other.id} className="flex items-center gap-2 text-sm text-muted-foreground bg-muted p-2 rounded-lg border border-border">
+                          <div className="w-1.5 h-1.5 rounded-full bg-primary/60"></div>
+                          {other.name}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div>
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2 uppercase tracking-wide">
@@ -165,7 +183,7 @@ export default function PlaceDetailsPanel({ place, onClose }: PlaceDetailsPanelP
               </button>
               <button 
                 onClick={openDirections}
-                className="flex items-center justify-center gap-2 bg-primary hover:opacity-90 text-white py-3 rounded-xl font-semibold text-sm transition-colors shadow-sm shadow-primary/20"
+                className="flex items-center justify-center gap-2 bg-primary hover:opacity-90 text-on-primary py-3 rounded-xl font-semibold text-sm transition-colors shadow-sm shadow-primary/20"
               >
                 <Navigation className="w-4 h-4" />
                 Directions

@@ -1,3 +1,4 @@
+import OfflineSupport from '@/components/common/OfflineSupport';
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -41,7 +42,6 @@ export const metadata: Metadata = {
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import SplashScreen from "@/components/common/SplashScreen";
-import AppAccessGate from "@/components/auth/AppAccessGate";
 
 export default function RootLayout({
   children,
@@ -56,11 +56,10 @@ export default function RootLayout({
         <ThemeProvider>
           <LanguageProvider>
             <SplashScreen />
-            <AppAccessGate>
-              <MainLayout>{children}</MainLayout>
-            </AppAccessGate>
+            <MainLayout>{children}</MainLayout>
           </LanguageProvider>
         </ThemeProvider>
+        <OfflineSupport />
       </body>
     </html>
   );

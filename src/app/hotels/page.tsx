@@ -122,20 +122,20 @@ export default function HotelsPage() {
         {/* Content Area */}
         <div className="flex-1 flex flex-col min-w-0">
           <div className="flex items-center justify-between mb-6">
-            <div className="text-sm text-gray-600 font-medium">
-              Found <span className="font-bold text-gray-900">{filteredHotels.length}</span> hotels
+            <div className="text-sm text-muted-foreground font-medium">
+              Found <span className="font-bold text-foreground">{filteredHotels.length}</span> hotels
             </div>
             
-            <div className="flex bg-white border border-gray-200 p-1 rounded-lg">
+            <div className="flex bg-card border border-border p-1 rounded-lg">
               <button 
                 onClick={() => setViewMode('list')}
-                className={`px-3 py-1.5 rounded-md flex items-center gap-2 text-sm font-medium transition-colors ${viewMode === 'list' ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:text-gray-700'}`}
+                className={`px-3 py-1.5 rounded-md flex items-center gap-2 text-sm font-medium transition-colors ${viewMode === 'list' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 <Grid className="w-4 h-4" /> List View
               </button>
               <button 
                 onClick={() => setViewMode('map')}
-                className={`px-3 py-1.5 rounded-md flex items-center gap-2 text-sm font-medium transition-colors ${viewMode === 'map' ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:text-gray-700'}`}
+                className={`px-3 py-1.5 rounded-md flex items-center gap-2 text-sm font-medium transition-colors ${viewMode === 'map' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 <MapIcon className="w-4 h-4" /> Map View
               </button>
@@ -150,19 +150,19 @@ export default function HotelsPage() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-20 bg-white rounded-3xl border border-dashed border-gray-300">
-                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Search className="w-8 h-8 text-gray-400" />
+              <div className="text-center py-20 bg-card rounded-3xl border border-dashed border-border">
+                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Search className="w-8 h-8 text-muted-foreground" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">No hotels found</h3>
-                <p className="text-gray-500">Try adjusting your filters to find what you&apos;re looking for.</p>
+                <h3 className="text-lg font-bold text-foreground mb-2">No hotels found</h3>
+                <p className="text-muted-foreground">Try adjusting your filters to find what you&apos;re looking for.</p>
               </div>
             )
           ) : (
-            <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden h-[600px] xl:h-auto min-h-[600px] flex flex-col">
-              <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-                <h3 className="font-bold text-gray-800">Hotels Map</h3>
-                <span className="text-xs bg-white px-2 py-1 rounded border border-gray-200 shadow-sm text-gray-600 font-medium">Interactive mode coming soon</span>
+            <div className="flex-1 bg-card rounded-2xl shadow-sm border border-border overflow-hidden h-[600px] xl:h-auto min-h-[600px] flex flex-col">
+              <div className="p-4 border-b border-border flex justify-between items-center bg-muted">
+                <h3 className="font-bold text-foreground">Hotels Map</h3>
+                <span className="text-xs bg-card px-2 py-1 rounded border border-border shadow-sm text-muted-foreground font-medium">Interactive mode coming soon</span>
               </div>
               <div className="flex-1 p-4">
                  <SriLankaMap className="w-full h-full" places={filteredHotels} />

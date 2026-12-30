@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { loginWithGoogle } from '@/lib/googleAuth';
+import { loginWithEmail, sendReset } from '@/lib/emailAuth';
+import { hasFirebaseConfig } from '@/lib/firebase';
 import Link from 'next/link';
 import { Mail, Lock, ArrowRight } from 'lucide-react';
 import AppCredit from '@/components/common/AppCredit';
@@ -39,37 +41,45 @@ export default function LoginPage() {
     }
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const [notice, setNotice] = useState('');
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
+    setNotice('');
     if (!email || !password) {
       setError('Please fill in all fields.');
       return;
     }
 
-    // Mock Login
-    const mockUser = {
-      id: 'usr_' + Date.now(),
-      fullName: 'Test User',
-      email: email,
-      role: 'user'
-    };
-    
-    localStorage.setItem('userSession', JSON.stringify(mockUser));
-    
-    // Force a small reload to update header state, or we can just redirect and rely on layout listening to events (though layout only checks on mount). 
-    // In a real app we'd use context. Here we will redirect to dashboard and reload.
-    window.location.href = '/dashboard';
+    try {
+      localStorage.setItem('userSession', JSON.stringify(await loginWithEmail(email, password)));
+      window.location.href = '/dashboard';
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  };
+
+  const handleReset = async () => {
+    setError('');
+    setNotice('');
+    try {
+      await sendReset(email);
+      setNotice('If that email has an account, a reset link is on its way.');
+    } catch (err) {
+      setError((err as Error).message);
+    }
   };
 
   return (
     <div className="min-h-[80vh] flex flex-col justify-center items-center px-4 py-12">
-      <div className="w-full max-w-md bg-white p-8 rounded-3xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] border border-gray-100">
+      <div className="w-full max-w-md bg-card p-8 rounded-3xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] border border-border">
         <div className="text-center mb-8">
           <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center mx-auto mb-4 shadow-xl border-4 border-white">
             <Image src="/logo.png" alt="Sri Lanka Tourist Explorer" width={96} height={96} className="w-full h-full object-cover" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Welcome Back</h1>
-          <p className="text-gray-500 text-sm mt-1">Sign in to your Travel Explorer account</p>
+          <h1 className="text-2xl font-bold text-foreground">Welcome Back</h1>
+          <p className="text-muted-foreground text-sm mt-1">Sign in to your Travel Explorer account</p>
         </div>
 
         {error && (
@@ -78,34 +88,44 @@ export default function LoginPage() {
           </div>
         )}
 
+        {notice && (
+          <div className="mb-6 p-3 bg-green-50 text-green-700 text-sm rounded-xl font-medium">
+            {notice}
+          </div>
+        )}
+
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+            <label className="block text-sm font-semibold text-foreground mb-2">Email Address</label>
             <div className="relative">
-              <Mail className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Mail className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input 
                 type="email" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="hello@example.com"
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-muted border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-sm font-semibold text-gray-700">Password</label>
-              <Link href="#" className="text-xs font-semibold text-primary-600 hover:text-primary-700">Forgot Password?</Link>
+              <label className="text-sm font-semibold text-foreground">Password</label>
+              {hasFirebaseConfig() && (
+                <button type="button" onClick={handleReset} className="text-xs font-semibold text-primary-600 hover:text-primary-700">
+                  Forgot Password?
+                </button>
+              )}
             </div>
             <div className="relative">
-              <Lock className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Lock className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input 
                 type="password" 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-muted border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
               />
             </div>
           </div>
@@ -119,16 +139,16 @@ export default function LoginPage() {
         </form>
 
         <div className="mt-6 flex items-center justify-between">
-          <hr className="w-full border-gray-200" />
-          <span className="px-4 text-xs font-medium text-gray-500 uppercase tracking-wider">Or</span>
-          <hr className="w-full border-gray-200" />
+          <hr className="w-full border-border" />
+          <span className="px-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Or</span>
+          <hr className="w-full border-border" />
         </div>
 
         <button
           type="button"
           onClick={handleGoogleLogin}
           disabled={isGoogleLoading}
-          className="w-full mt-6 flex items-center justify-center gap-2 bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 py-3.5 rounded-xl font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full mt-6 flex items-center justify-center gap-2 bg-card border border-border text-foreground hover:bg-muted py-3.5 rounded-xl font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -139,7 +159,7 @@ export default function LoginPage() {
           {isGoogleLoading ? 'Connecting to Google...' : 'Continue with Google'}
         </button>
 
-        <p className="mt-8 text-center text-sm text-gray-600">
+        <p className="mt-8 text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{' '}
           <Link href="/register" className="font-bold text-primary-600 hover:text-primary-700 hover:underline">
             Register here
