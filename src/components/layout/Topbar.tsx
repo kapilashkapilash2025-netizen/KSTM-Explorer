@@ -2,10 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, Bell, Globe, User, Menu, ChevronDown } from 'lucide-react';
+import { Search, Globe, User, Menu, ChevronDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
-import AppCredit from '../common/AppCredit';
 import { useLanguage } from '@/context/LanguageContext';
 import { auth } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
@@ -24,6 +23,13 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState('');
   const [isLangOpen, setIsLangOpen] = useState(false);
+  const [query, setQuery] = useState('');
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    router.push(q ? `/places/?q=${encodeURIComponent(q)}` : '/places/');
+  };
 
   useEffect(() => {
     // Simple auth check for now
@@ -67,18 +73,17 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
           <Menu className="w-5 h-5" />
         </button>
         
-        <div className="relative max-w-md w-full hidden sm:block">
+        <form onSubmit={handleSearch} role="search" className="relative max-w-md w-full hidden sm:block">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input 
-            type="text" 
+            type="search" 
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label={t('searchPlaceholder')}
             placeholder={t('searchPlaceholder')} 
             className="w-full pl-10 pr-4 py-2 bg-muted border border-border rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-primary transition-all text-foreground placeholder:text-muted-foreground/60"
           />
-        </div>
-        
-        <div className="hidden lg:flex items-center justify-center flex-1">
-          <AppCredit />
-        </div>
+        </form>
       </div>
 
       <div className="flex items-center gap-2 sm:gap-4">
@@ -114,11 +119,6 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
         
         <ThemeToggleButton />
 
-        <button className="p-2 text-muted-foreground hover:bg-muted rounded-full transition-colors relative">
-          <Bell className="w-5 h-5" />
-          <span className="absolute top-1.5 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-card"></span>
-        </button>
-
         <div className="w-px h-6 bg-border hidden sm:block mx-1"></div>
 
         {isLoggedIn ? (
@@ -134,7 +134,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
         ) : (
           <Link 
             href="/login" 
-            className="flex items-center gap-2 bg-primary hover:opacity-90 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors shadow-sm"
+            className="flex items-center gap-2 bg-primary hover:opacity-90 text-on-primary px-4 py-2 rounded-full text-sm font-medium transition-colors shadow-sm"
           >
             <User className="w-4 h-4" />
             <span className="hidden sm:inline">Login / Sign Up</span>

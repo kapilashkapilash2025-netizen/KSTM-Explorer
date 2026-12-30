@@ -1,5 +1,6 @@
 'use client';
 
+import { directionsUrl } from '@/lib/maps';
 import React, { useEffect, useMemo, useState } from 'react';
 import SectionHeader from '@/components/common/SectionHeader';
 import { provinces } from '@/data/provinces';
@@ -57,10 +58,12 @@ export default function TripPlannerPage() {
   const [generatedPlan, setGeneratedPlan] = useState<SmartTripPlan | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
-  const [isLoggedIn] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return !!localStorage.getItem('userSession');
-  });
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsLoggedIn(!!localStorage.getItem('userSession'));
+  }, []);
 
   const [weatherText, setWeatherText] = useState('Checking weather...');
   const [isTrafficEnabled, setIsTrafficEnabled] = useState(true);
@@ -174,8 +177,8 @@ export default function TripPlannerPage() {
     window.dispatchEvent(new Event('tripsUpdated'));
   };
 
-  const openDirections = (lat: number, lng: number) => {
-    window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`, '_blank');
+  const openDirections = (place: { name: string; district: string }) => {
+    window.open(directionsUrl(place), '_blank', 'noopener,noreferrer');
   };
 
   const quickBudget = useMemo(() => {
@@ -192,7 +195,7 @@ export default function TripPlannerPage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 lg:gap-8">
         <div className="xl:col-span-1 space-y-6">
-          <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+          <div className="bg-card p-6 rounded-3xl shadow-sm border border-border">
             {!isLoggedIn && (
               <div className="mb-6 p-4 bg-primary-50 border border-primary-100 rounded-2xl flex items-start gap-3">
                 <UserCircle className="w-5 h-5 text-primary-700 shrink-0 mt-0.5" />
@@ -206,27 +209,27 @@ export default function TripPlannerPage() {
 
             <div className="space-y-5">
               <div>
-                <label className="text-sm font-bold text-gray-700 mb-2 block">Start Location</label>
+                <label className="text-sm font-bold text-foreground mb-2 block">Start Location</label>
                 <input
                   value={startLocation}
                   onChange={(e) => setStartLocation(e.target.value)}
                   placeholder="e.g. Colombo"
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-4 py-3 bg-muted border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary-500"
                 />
               </div>
 
               <div>
-                <label className="text-sm font-bold text-gray-700 mb-2 block">Destination</label>
+                <label className="text-sm font-bold text-foreground mb-2 block">Destination</label>
                 <input
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder="e.g. Ella"
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-4 py-3 bg-muted border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary-500"
                 />
               </div>
 
               <div>
-                <label className="text-sm font-bold text-gray-700 mb-2 block">Trip Type</label>
+                <label className="text-sm font-bold text-foreground mb-2 block">Trip Type</label>
                 <div className="grid grid-cols-2 gap-2">
                   {(['One-way', 'Round-trip'] as TripType[]).map((type) => (
                     <button
@@ -235,7 +238,7 @@ export default function TripPlannerPage() {
                       className={`py-2.5 rounded-xl text-sm font-medium border transition-colors ${
                         tripType === type
                           ? 'bg-primary-600 border-primary-600 text-white'
-                          : 'bg-white border-gray-200 text-gray-600 hover:border-primary-300'
+                          : 'bg-card border-border text-muted-foreground hover:border-primary-300'
                       }`}
                     >
                       {type}
@@ -245,13 +248,13 @@ export default function TripPlannerPage() {
               </div>
 
               <div>
-                <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                <label className="flex items-center gap-2 text-sm font-bold text-foreground mb-2">
                   <MapPin className="w-4 h-4 text-primary-700" /> Region Focus
                 </label>
                 <select
                   value={province}
                   onChange={(e) => setProvince(e.target.value)}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-4 py-3 bg-muted border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary-500"
                 >
                   <option value="All">All of Sri Lanka</option>
                   {provinces.map((p) => (
@@ -261,7 +264,7 @@ export default function TripPlannerPage() {
               </div>
 
               <div>
-                <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                <label className="flex items-center gap-2 text-sm font-bold text-foreground mb-2">
                   <Calendar className="w-4 h-4 text-primary-700" /> Travel Days
                 </label>
                 <div className="flex items-center gap-3">
@@ -273,12 +276,12 @@ export default function TripPlannerPage() {
                     onChange={(e) => setDays(parseInt(e.target.value, 10))}
                     className="flex-1 accent-primary-600"
                   />
-                  <span className="w-12 text-center font-bold text-gray-900 bg-gray-50 py-1.5 rounded-lg border border-gray-200">{days}</span>
+                  <span className="w-12 text-center font-bold text-foreground bg-muted py-1.5 rounded-lg border border-border">{days}</span>
                 </div>
               </div>
 
               <div>
-                <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                <label className="flex items-center gap-2 text-sm font-bold text-foreground mb-2">
                   <Sparkles className="w-4 h-4 text-primary-700" /> Interests
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -289,7 +292,7 @@ export default function TripPlannerPage() {
                       className={`px-3 py-1.5 rounded-full text-xs font-medium border ${
                         selectedInterests.includes(interest)
                           ? 'bg-primary-50 border-primary-300 text-primary-700'
-                          : 'bg-white border-gray-200 text-gray-600 hover:border-primary-300'
+                          : 'bg-card border-border text-muted-foreground hover:border-primary-300'
                       }`}
                     >
                       {interest}
@@ -299,7 +302,7 @@ export default function TripPlannerPage() {
               </div>
 
               <div>
-                <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                <label className="flex items-center gap-2 text-sm font-bold text-foreground mb-2">
                   <Wallet className="w-4 h-4 text-primary-700" /> Budget Type
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -310,7 +313,7 @@ export default function TripPlannerPage() {
                       className={`py-2 rounded-xl text-sm font-medium border ${
                         budget === b
                           ? 'bg-primary-600 border-primary-600 text-white'
-                          : 'bg-white border-gray-200 text-gray-600 hover:border-primary-300'
+                          : 'bg-card border-border text-muted-foreground hover:border-primary-300'
                       }`}
                     >
                       {b}
@@ -329,9 +332,9 @@ export default function TripPlannerPage() {
             </button>
           </div>
 
-          <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+          <div className="bg-card p-5 rounded-3xl border border-border shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-gray-900 flex items-center gap-2">
+              <h3 className="font-bold text-foreground flex items-center gap-2">
                 <CloudSun className="w-4 h-4 text-primary-700" /> Live Conditions
               </h3>
               <button
@@ -341,30 +344,30 @@ export default function TripPlannerPage() {
                 Traffic: {isTrafficEnabled ? 'ON' : 'OFF'}
               </button>
             </div>
-            <p className="text-sm text-gray-600">{weatherText}</p>
-            <p className="text-xs text-gray-500">Traffic layer is available when Google Maps key is configured.</p>
+            <p className="text-sm text-muted-foreground">{weatherText}</p>
+            <p className="text-xs text-muted-foreground">Traffic layer is available when Google Maps key is configured.</p>
           </div>
         </div>
 
         <div className="xl:col-span-2 space-y-6">
-          <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
-            <div className="flex items-center justify-between p-4 border-b border-gray-100">
-              <h3 className="font-bold text-gray-900 flex items-center gap-2">
+          <div className="bg-card rounded-3xl border border-border shadow-sm overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b border-border">
+              <h3 className="font-bold text-foreground flex items-center gap-2">
                 <Route className="w-4 h-4 text-primary-700" /> Live Map & Route View
               </h3>
-              <span className="text-xs text-gray-500">Google Maps API</span>
+              <span className="text-xs text-muted-foreground">Google Maps API</span>
             </div>
             {hasMapsKey ? (
-              <div id="ai-trip-map" className="h-[280px] sm:h-[340px] w-full bg-gray-100" />
+              <div id="ai-trip-map" className="h-[280px] sm:h-[340px] w-full bg-muted" />
             ) : (
-              <div className="h-[280px] sm:h-[340px] flex items-center justify-center bg-gray-50 text-center p-6">
+              <div className="h-[280px] sm:h-[340px] flex items-center justify-center bg-muted text-center p-6">
                 <div>
-                  <p className="font-semibold text-gray-700">Map is ready to integrate</p>
-                  <p className="text-sm text-gray-500 mt-1">Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` in `.env.local` to load live map, routes, and traffic layer.</p>
+                  <p className="font-semibold text-foreground">Map is ready to integrate</p>
+                  <p className="text-sm text-muted-foreground mt-1">Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` in `.env.local` to load live map, routes, and traffic layer.</p>
                 </div>
               </div>
             )}
-            {hasMapsKey && !mapReady && <p className="text-xs text-gray-500 px-4 pb-3">Loading map...</p>}
+            {hasMapsKey && !mapReady && <p className="text-xs text-muted-foreground px-4 pb-3">Loading map...</p>}
           </div>
 
           <AnimatePresence mode="wait">
@@ -373,30 +376,30 @@ export default function TripPlannerPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="min-h-[320px] flex flex-col items-center justify-center bg-gray-50/50 border border-dashed border-gray-300 rounded-3xl p-8 text-center"
+                className="min-h-[320px] flex flex-col items-center justify-center bg-muted border border-dashed border-border rounded-3xl p-8 text-center"
               >
                 <Sparkles className="w-10 h-10 text-primary-300 mb-3" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">AI assistant is ready</h3>
-                <p className="text-gray-500 max-w-md">Fill your trip inputs and generate a complete smart plan with route, timings, breaks, hotels, and cost estimates.</p>
+                <h3 className="text-xl font-bold text-foreground mb-2">AI assistant is ready</h3>
+                <p className="text-muted-foreground max-w-md">Fill your trip inputs and generate a complete smart plan with route, timings, breaks, hotels, and cost estimates.</p>
               </motion.div>
             ) : isGenerating ? (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="min-h-[320px] flex flex-col items-center justify-center bg-white border border-gray-100 rounded-3xl p-8 text-center"
+                className="min-h-[320px] flex flex-col items-center justify-center bg-card border border-border rounded-3xl p-8 text-center"
               >
                 <div className="w-16 h-16 border-4 border-primary-100 border-t-primary-600 rounded-full animate-spin mb-6" />
-                <h3 className="text-lg font-bold text-gray-900">Building your smart itinerary...</h3>
-                <p className="text-sm text-gray-500 mt-2">Optimizing route flow, travel windows, and budget recommendations.</p>
+                <h3 className="text-lg font-bold text-foreground">Building your smart itinerary...</h3>
+                <p className="text-sm text-muted-foreground mt-2">Optimizing route flow, travel windows, and budget recommendations.</p>
               </motion.div>
             ) : (
               generatedPlan && (
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-                  <div className="bg-white border border-gray-100 shadow-sm rounded-3xl overflow-hidden">
+                  <div className="bg-card border border-border shadow-sm rounded-3xl overflow-hidden">
                     <div className="bg-gradient-primary p-6 text-white flex flex-col sm:flex-row justify-between gap-4">
                       <div>
                         <h2 className="text-2xl font-bold mb-1">{generatedPlan.title}</h2>
-                        <p className="text-sm text-primary-100">{generatedPlan.bestRoute}</p>
+                        <p className="text-sm text-white">{generatedPlan.bestRoute}</p>
                       </div>
                       <div className="flex gap-2">
                         <button className="flex items-center gap-2 bg-white/20 hover:bg-white/30 px-3 py-2 rounded-xl text-sm">
@@ -405,7 +408,7 @@ export default function TripPlannerPage() {
                         <button
                           onClick={handleSavePlan}
                           disabled={isSaved}
-                          className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm ${isSaved ? 'bg-green-500 text-white' : 'bg-white text-primary-800'}`}
+                          className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm ${isSaved ? 'bg-green-500 text-white' : 'bg-card text-primary-800'}`}
                         >
                           {isSaved ? <><Check className="w-4 h-4" /> Saved</> : <><Save className="w-4 h-4" /> Save</>}
                         </button>
@@ -427,49 +430,49 @@ export default function TripPlannerPage() {
                         </ul>
                       </div>
 
-                      <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100 md:col-span-2">
-                        <h4 className="font-bold text-gray-900 mb-2 flex items-center gap-2"><Car className="w-4 h-4 text-primary-700" /> AI Travel Assistant</h4>
-                        <p className="text-gray-700">{generatedPlan.aiAssistantSummary}</p>
+                      <div className="bg-muted rounded-2xl p-4 border border-border md:col-span-2">
+                        <h4 className="font-bold text-foreground mb-2 flex items-center gap-2"><Car className="w-4 h-4 text-primary-700" /> AI Travel Assistant</h4>
+                        <p className="text-foreground">{generatedPlan.aiAssistantSummary}</p>
                       </div>
                     </div>
                   </div>
 
                   {quickBudget && (
-                    <div className="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
-                      <h3 className="font-bold text-gray-900 mb-4">Budget Estimation (LKR)</h3>
+                    <div className="bg-card border border-border rounded-3xl p-6 shadow-sm">
+                      <h3 className="font-bold text-foreground mb-4">Budget Estimation (LKR)</h3>
                       <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-sm">
-                        <div className="bg-gray-50 rounded-xl p-3"><p className="text-gray-500">Transport</p><p className="font-bold">{quickBudget.transport.toLocaleString()}</p></div>
-                        <div className="bg-gray-50 rounded-xl p-3"><p className="text-gray-500">Hotel</p><p className="font-bold">{quickBudget.hotel.toLocaleString()}</p></div>
-                        <div className="bg-gray-50 rounded-xl p-3"><p className="text-gray-500">Food</p><p className="font-bold">{quickBudget.food.toLocaleString()}</p></div>
-                        <div className="bg-gray-50 rounded-xl p-3"><p className="text-gray-500">Activities</p><p className="font-bold">{quickBudget.activities.toLocaleString()}</p></div>
+                        <div className="bg-muted rounded-xl p-3"><p className="text-muted-foreground">Transport</p><p className="font-bold">{quickBudget.transport.toLocaleString()}</p></div>
+                        <div className="bg-muted rounded-xl p-3"><p className="text-muted-foreground">Hotel</p><p className="font-bold">{quickBudget.hotel.toLocaleString()}</p></div>
+                        <div className="bg-muted rounded-xl p-3"><p className="text-muted-foreground">Food</p><p className="font-bold">{quickBudget.food.toLocaleString()}</p></div>
+                        <div className="bg-muted rounded-xl p-3"><p className="text-muted-foreground">Activities</p><p className="font-bold">{quickBudget.activities.toLocaleString()}</p></div>
                         <div className="bg-primary-50 rounded-xl p-3 border border-primary-200"><p className="text-primary-700">Total</p><p className="font-bold text-primary-900">{quickBudget.total.toLocaleString()}</p></div>
                       </div>
                     </div>
                   )}
 
-                  <div className="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
-                    <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2"><Hotel className="w-4 h-4 text-primary-700" /> Hotel Suggestions</h3>
+                  <div className="bg-card border border-border rounded-3xl p-6 shadow-sm">
+                    <h3 className="font-bold text-foreground mb-4 flex items-center gap-2"><Hotel className="w-4 h-4 text-primary-700" /> Hotel Suggestions</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {generatedPlan.hotelSuggestions.map((h) => (
-                        <div key={h.id} className="bg-gray-50 border border-gray-100 rounded-2xl p-4">
-                          <p className="font-bold text-gray-900">{h.name}</p>
-                          <p className="text-xs text-gray-500 mt-1">{h.district} · {h.starRating}-star · {h.priceRange}</p>
-                          <p className="text-xs text-gray-600 mt-2 line-clamp-2">{h.description}</p>
+                        <div key={h.id} className="bg-muted border border-border rounded-2xl p-4">
+                          <p className="font-bold text-foreground">{h.name}</p>
+                          <p className="text-xs text-muted-foreground mt-1">{h.district} · {h.starRating}-star · {h.priceRange}</p>
+                          <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{h.description}</p>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
-                    <h3 className="font-bold text-gray-900 mb-4">Nearby Tourist Attractions</h3>
+                  <div className="bg-card border border-border rounded-3xl p-6 shadow-sm">
+                    <h3 className="font-bold text-foreground mb-4">Nearby Tourist Attractions</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {generatedPlan.nearbyTouristAttractions.slice(0, 6).map((place) => (
-                        <div key={place.id} className="bg-gray-50 border border-gray-100 rounded-2xl p-3 flex gap-3">
+                        <div key={place.id} className="bg-muted border border-border rounded-2xl p-3 flex gap-3">
                           <Image src={place.image} alt={place.name} width={64} height={64} className="w-16 h-16 rounded-lg object-cover" />
                           <div>
-                            <p className="font-semibold text-gray-900 text-sm">{place.name}</p>
-                            <p className="text-xs text-gray-500">{place.district}</p>
-                            <button onClick={() => openDirections(place.latitude, place.longitude)} className="text-xs font-semibold text-primary-700 mt-1 inline-flex items-center gap-1">
+                            <p className="font-semibold text-foreground text-sm">{place.name}</p>
+                            <p className="text-xs text-muted-foreground">{place.district}</p>
+                            <button onClick={() => openDirections(place)} className="text-xs font-semibold text-primary-700 mt-1 inline-flex items-center gap-1">
                               <Navigation className="w-3 h-3" /> Directions
                             </button>
                           </div>

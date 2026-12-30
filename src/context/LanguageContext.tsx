@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 
 type Language = 'en' | 'ta' | 'si';
 
@@ -12,6 +12,7 @@ const translations: Record<string, I18nValue> = {
   hotels: { en: 'Hotels', ta: 'விடுதிகள்', si: 'හෝටල්' },
   provinces: { en: 'Provinces', ta: 'மாநிலங்கள்', si: 'පළාත්' },
   tripPlanner: { en: 'Trip Planner', ta: 'பயணத் திட்டம்', si: 'ගමන් සැලසුම්කරු' },
+  visitorGuide: { en: 'Visitor Guide', ta: 'பயணி வழிகாட்டி', si: 'සංචාරක මාර්ගෝපදේශය' },
   emergency: { en: 'Emergency', ta: 'அவசரம்', si: 'හදිසි' },
   favourites: { en: 'Favourites', ta: 'விருப்பங்கள்', si: 'ප්‍රියතම' },
   dashboard: { en: 'Dashboard', ta: 'டாஷ்போர்டு', si: 'පාලක පුවරුව' },
@@ -63,11 +64,13 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window === 'undefined') return 'en';
+  const [language, setLanguage] = useState<Language>('en');
+
+  useEffect(() => {
     const saved = localStorage.getItem('language') as Language | null;
-    return saved || 'en';
-  });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (saved) setLanguage(saved);
+  }, []);
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang);

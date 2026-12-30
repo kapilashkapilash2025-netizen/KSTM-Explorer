@@ -1,5 +1,6 @@
 'use client';
 
+import { directionsUrl } from '@/lib/maps';
 import React, { useState, useEffect } from 'react';
 import { MapPin, Star, Heart, Navigation } from 'lucide-react';
 import { Place } from '@/lib/types';
@@ -16,9 +17,13 @@ export default function PlaceCard({ place, onClick }: PlaceCardProps) {
   const [imageSrc, setImageSrc] = useState(place.image);
 
   useEffect(() => {
-    const favs = JSON.parse(localStorage.getItem('favouritePlaces') || '[]');
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsFavourite(favs.some((f: Place) => f.id === place.id));
+    const sync = () => {
+      const favs = JSON.parse(localStorage.getItem('favouritePlaces') || '[]');
+      setIsFavourite(favs.some((f: Place) => f.id === place.id));
+    };
+    sync();
+    window.addEventListener('favouritesUpdated', sync);
+    return () => window.removeEventListener('favouritesUpdated', sync);
   }, [place.id]);
 
   const toggleFavourite = (e: React.MouseEvent) => {
@@ -40,7 +45,7 @@ export default function PlaceCard({ place, onClick }: PlaceCardProps) {
   const openDirections = (e: React.MouseEvent) => {
     e.stopPropagation();
     window.open(
-      `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`,
+      directionsUrl(place),
       '_blank',
       'noopener,noreferrer'
     );
@@ -49,7 +54,7 @@ export default function PlaceCard({ place, onClick }: PlaceCardProps) {
   return (
     <motion.div 
       whileHover={{ y: -4 }}
-      className="glass-panel rounded-2xl overflow-hidden hover:shadow-[0_0_24px_rgba(56,189,248,0.25)] cursor-pointer group flex flex-col h-full transition-all duration-300 hover:-translate-y-1"
+      className="glass-panel rounded-2xl overflow-hidden hover:shadow-lg cursor-pointer group flex flex-col h-full transition-all duration-300 hover:-translate-y-1"
       onClick={onClick}
     >
       <div className="relative h-48 w-full overflow-hidden">
@@ -66,7 +71,7 @@ export default function PlaceCard({ place, onClick }: PlaceCardProps) {
         <div className="absolute top-3 right-3 flex gap-2">
           <button 
             onClick={toggleFavourite}
-            className="w-8 h-8 rounded-full bg-card/90 backdrop-blur flex items-center justify-center text-foreground hover:text-red-500 transition-all shadow-sm border border-primary-900/35"
+            className="w-8 h-8 rounded-full bg-card/90 backdrop-blur flex items-center justify-center text-foreground hover:text-red-500 transition-all shadow-sm border border-border"
           >
             <Heart className={`w-4 h-4 ${isFavourite ? 'fill-red-500 text-red-500' : ''}`} />
           </button>
@@ -79,10 +84,12 @@ export default function PlaceCard({ place, onClick }: PlaceCardProps) {
       <div className="p-4 flex-1 flex flex-col">
         <div className="flex justify-between items-start mb-1">
           <h3 className="font-bold text-foreground text-lg line-clamp-1">{place.name}</h3>
-          <div className="flex items-center gap-1 bg-primary/10 px-1.5 py-0.5 rounded text-xs font-bold text-primary">
-            <Star className="w-3 h-3 fill-primary" />
-            {place.rating}
-          </div>
+          {place.rating !== undefined && (
+            <div className="flex items-center gap-1 bg-primary/10 px-1.5 py-0.5 rounded text-xs font-bold text-primary">
+              <Star className="w-3 h-3 fill-primary" />
+              {place.rating}
+            </div>
+          )}
         </div>
         
         <div className="flex items-center gap-1 text-muted-foreground text-xs mb-3">
@@ -95,7 +102,7 @@ export default function PlaceCard({ place, onClick }: PlaceCardProps) {
         </p>
         
         <div className="flex items-center gap-2 mt-auto">
-          <button className="flex-1 bg-primary/15 text-primary hover:bg-primary/25 py-2 rounded-xl text-sm font-semibold transition-colors border border-primary-900/30">
+          <button className="flex-1 bg-primary/15 text-primary hover:bg-primary/25 py-2 rounded-xl text-sm font-semibold transition-colors border border-border">
             View Details
           </button>
           <button 

@@ -92,21 +92,6 @@ npm run build
 
 ---
 
-## 5) Password Gate
-
-App open பண்ணும் போது code கேடும்.
-
-Current access code:
-
-```text
-TRAVEL2026$
-```
-
-File location:
-- `src/components/auth/AppAccessGate.tsx`
-
----
-
 ## 6) Clean-up / Speed-up Commands
 
 Build cache மற்றும் heavy temporary files clean பண்ண:

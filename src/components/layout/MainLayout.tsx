@@ -10,7 +10,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-[var(--background)] overflow-hidden font-sans">
+    <div className="app-shell flex h-screen bg-[var(--background)] overflow-hidden font-sans">
       <Sidebar />
       <MobileNav isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
       

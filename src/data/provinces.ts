@@ -41,7 +41,7 @@ export const provinces: Province[] = [
     name: 'North Western Province',
     shortDescription: 'Known for its ancient capitals, coconut plantations, and picturesque coastal fishing towns.',
     placeCount: 19,
-    image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1000&auto=format&fit=crop', // generic nature
+    image: '/places/Yapahuwa-rock-fortress.jpg',
   },
   {
     id: 'prov7',
@@ -55,13 +55,13 @@ export const provinces: Province[] = [
     name: 'Uva Province',
     shortDescription: 'Offers breathtaking natural beauty, iconic train rides, majestic waterfalls, and famous hiking trails like Ella.',
     placeCount: 29,
-    image: 'https://images.unsplash.com/photo-1565552643952-b43ceb6c3116?q=80&w=1000&auto=format&fit=crop', // Nine Arch Bridge
+    image: '/places/Nine-arches-bridge.jpg',
   },
   {
     id: 'prov9',
     name: 'Sabaragamuwa Province',
     shortDescription: 'Known for gem mining in Ratnapura, the sacred Adam\'s Peak, and excellent elephant watching in Udawalawe.',
     placeCount: 19,
-    image: 'https://images.unsplash.com/photo-1616422329388-3725f4bbfaec?q=80&w=1000&auto=format&fit=crop', // Adam's Peak / Mountains
+    image: '/places/Adam\'s-peak.jpg',
   }
 ];

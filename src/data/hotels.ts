@@ -606,7 +606,7 @@ export const hotels: Hotel[] = [
   {
     id: 'h044',
     name: 'Dickwella Resort & Spa',
-    province: 'Unknown Province',
+    province: 'Southern Province',
     district: 'Dickwella',
     starRating: 4,
     description: 'Dickwella Resort & Spa is a popular hotel located in Dickwella, Sri Lanka. The hotel offers comfortable accommodation, restaurant facilities, Wi‑Fi access, and quality service for local and international travelers.',

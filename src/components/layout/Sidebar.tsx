@@ -12,7 +12,8 @@ import {
   AlertTriangle, 
   Heart, 
   LayoutDashboard, 
-  Info
+  Info,
+  BookOpen
 } from 'lucide-react';
 import AppCredit from '../common/AppCredit';
 import { useLanguage } from '@/context/LanguageContext';
@@ -28,6 +29,7 @@ export default function Sidebar() {
     { name: t('hotels'), href: '/hotels', icon: BedDouble },
     { name: t('provinces'), href: '/provinces', icon: Compass },
     { name: t('tripPlanner'), href: '/trip-planner', icon: Calendar },
+    { name: t('visitorGuide'), href: '/visitor-guide', icon: BookOpen },
     { name: t('emergency'), href: '/emergency', icon: AlertTriangle },
     { name: t('favourites'), href: '/favourites', icon: Heart },
     { name: t('dashboard'), href: '/dashboard', icon: LayoutDashboard },
@@ -52,18 +54,18 @@ export default function Sidebar() {
           {t('menu')}
         </div>
         {navItems.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = (pathname.replace(/\/$/, '') || '/') === item.href;
           return (
             <Link
               key={item.name}
               href={item.href}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 ${
                 isActive 
-                  ? 'bg-primary/10 text-primary font-medium' 
+                  ? 'nav-active bg-primary text-on-primary font-semibold shadow-sm' 
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
-              <item.icon className={`w-5 h-5 ${isActive ? 'text-primary' : 'text-muted-foreground'}`} />
+              <item.icon className={`w-5 h-5 ${isActive ? 'text-on-primary' : 'text-muted-foreground'}`} />
               {item.name}
             </Link>
           );
@@ -76,10 +78,9 @@ export default function Sidebar() {
           <ul className="text-xs text-muted-foreground space-y-1">
             <li>• {t('featureInteractiveMap')}</li>
             <li>• {t('featureTripPlanner')}</li>
-            <li>• {t('featureSecureAuth')}</li>
           </ul>
         </div>
-        <AppCredit className="w-full justify-center" />
+        <AppCredit className="text-center" />
       </div>
     </aside>
   );

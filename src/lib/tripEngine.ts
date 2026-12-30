@@ -27,7 +27,7 @@ const dailyBaseCost = {
 
 function pickHotelsForProvince(province: string, budget: BudgetType): Hotel[] {
   const inProvince = hotels.filter((h) => province === 'All' || h.province === province);
-  const sorted = [...inProvince].sort((a, b) => b.rating - a.rating);
+  const sorted = [...inProvince].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
 
   if (budget === 'Low') return sorted.filter((h) => h.starRating <= 4).slice(0, 3);
   if (budget === 'Luxury') return sorted.filter((h) => h.starRating >= 5).slice(0, 3);

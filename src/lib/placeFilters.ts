@@ -22,6 +22,6 @@ export function filterPlaces(
 
 export function sortPlaces(places: Place[], sortBy: 'rating' | 'name'): Place[] {
   const copy = [...places];
-  if (sortBy === 'rating') return copy.sort((a, b) => b.rating - a.rating);
+  if (sortBy === 'rating') return copy.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
   return copy.sort((a, b) => a.name.localeCompare(b.name));
 }

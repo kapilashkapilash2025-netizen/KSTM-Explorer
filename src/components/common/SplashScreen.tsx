@@ -21,7 +21,7 @@ export default function SplashScreen() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-[100] bg-primary-600 flex flex-col items-center justify-center text-white"
+          className="fixed inset-0 z-[100] bg-[#0096c7] flex flex-col items-center justify-center text-white"
         >
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
@@ -33,7 +33,7 @@ export default function SplashScreen() {
               <Image src="/logo.png" alt="Logo" width={96} height={96} className="w-full h-full object-cover rounded-2xl" />
             </div>
             <h1 className="text-3xl font-bold tracking-tight mb-2">Sri Lanka Travel Guide</h1>
-            <p className="text-primary-100 opacity-80 text-sm">Smart Tourism Assistant</p>
+            <p className="text-white opacity-80 text-sm">Smart Tourism Assistant</p>
           </motion.div>
 
           <div className="absolute bottom-12 flex flex-col items-center gap-4">
