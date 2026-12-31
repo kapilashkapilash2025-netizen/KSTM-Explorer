@@ -1,6 +1,7 @@
 export type PlaceCategory = 'Nature' | 'Beach' | 'Culture' | 'Wildlife' | 'Adventure' | 'Religious' | 'City';
 export type BudgetType = 'Low' | 'Medium' | 'Luxury';
 export type TripType = 'One-way' | 'Round-trip';
+export type TravelerStyle = 'Solo' | 'Family' | 'Couple' | 'Budget' | 'Adventure';
 
 export interface Place {
   id: string;
@@ -74,6 +75,22 @@ export interface SmartTripPlan extends TripPlan {
   };
   nearbyTouristAttractions: Place[];
   aiAssistantSummary: string;
+  // v4 fields are optional so plans saved by earlier versions still load.
+  travelerStyle?: TravelerStyle;
+  travellers?: number;
+  startMonth?: number;
+  dayStats?: DayStat[];
+  seasonWarnings?: string[];
+  totalDistanceKm?: number;
+  perPersonLkr?: number;
+}
+
+export interface DayStat {
+  day: number;
+  distanceKm: number;
+  driveMinutes: number;
+  unpinnedCount: number;
+  rainBackup: Place | null;
 }
 
 export type EmergencyContactType = 'Hotline' | 'Police' | 'Medical' | 'Specialized';
