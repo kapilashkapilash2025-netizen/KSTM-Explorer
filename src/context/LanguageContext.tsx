@@ -13,6 +13,7 @@ const translations: Record<string, I18nValue> = {
   provinces: { en: 'Provinces', ta: 'மாநிலங்கள்', si: 'පළාත්' },
   tripPlanner: { en: 'Trip Planner', ta: 'பயணத் திட்டம்', si: 'ගමන් සැලසුම්කරු' },
   visitorGuide: { en: 'Visitor Guide', ta: 'பயணி வழிகாட்டி', si: 'සංචාරක මාර්ගෝපදේශය' },
+  transport: { en: 'Trains & Buses', ta: 'ரயில் & பேருந்து', si: 'දුම්රිය සහ බස්' },
   emergency: { en: 'Emergency', ta: 'அவசரம்', si: 'හදිසි' },
   favourites: { en: 'Favourites', ta: 'விருப்பங்கள்', si: 'ප්‍රියතම' },
   dashboard: { en: 'Dashboard', ta: 'டாஷ்போர்டு', si: 'පාලක පුවරුව' },

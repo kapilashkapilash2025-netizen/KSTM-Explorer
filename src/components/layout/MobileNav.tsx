@@ -14,7 +14,8 @@ import {
   LayoutDashboard, 
   Info,
   BookOpen,
-  X
+  X,
+  TrainFront,
 } from 'lucide-react';
 import AppCredit from '../common/AppCredit';
 import { useLanguage } from '@/context/LanguageContext';
@@ -36,6 +37,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
     { name: t('hotels'), href: '/hotels', icon: BedDouble },
     { name: t('provinces'), href: '/provinces', icon: Compass },
     { name: t('tripPlanner'), href: '/trip-planner', icon: Calendar },
+    { name: t('transport'), href: '/transport', icon: TrainFront },
     { name: t('visitorGuide'), href: '/visitor-guide', icon: BookOpen },
     { name: t('emergency'), href: '/emergency', icon: AlertTriangle },
     { name: t('favourites'), href: '/favourites', icon: Heart },
