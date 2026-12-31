@@ -158,9 +158,9 @@ export default function DashboardPage() {
 
             <div className="bg-primary-50 rounded-3xl border border-primary-100 p-6 text-center">
               <div className="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center mx-auto mb-4 border border-primary-200">
-                <Image src="/logo.png" alt="Sri Lanka Tourist Explorer" width={48} height={48} className="w-full h-full object-cover" />
+                <Image src="/logo.png" alt="Tourist Travel Helper logo" width={48} height={48} className="w-full h-full object-cover" />
               </div>
-              <h3 className="font-bold text-primary-900 mb-2">Sri Lanka Travel Explorer</h3>
+              <h3 className="font-bold text-primary-900 mb-2">Tourist Travel Helper</h3>
               <p className="text-sm text-primary-700 mb-4">Your smart digital tourism assistant.</p>
               <div className="pt-4 border-t border-primary-200/60">
                 <AppCredit />

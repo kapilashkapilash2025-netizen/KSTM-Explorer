@@ -16,26 +16,26 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:9999"),
-  title: "Sri Lanka Travel Explorer | Smart Tourism Assistant",
+  title: "Tourist Travel Helper | Smart Tourism Assistant",
   description: "Discover Sri Lankan destinations, hotels, trip plans, favourites and tourist safety tools.",
   openGraph: {
-    title: "Sri Lanka Travel Explorer | Smart Tourism Assistant",
+    title: "Tourist Travel Helper | Smart Tourism Assistant",
     description: "Discover Sri Lankan destinations, hotels, trip plans, favourites and tourist safety tools.",
     url: "/",
-    siteName: "Sri Lanka Travel Explorer",
-    images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Sri Lanka Travel Explorer" }],
+    siteName: "Tourist Travel Helper",
+    images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Tourist Travel Helper" }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sri Lanka Travel Explorer | Smart Tourism Assistant",
+    title: "Tourist Travel Helper | Smart Tourism Assistant",
     description: "Discover Sri Lankan destinations, hotels, trip plans, favourites and tourist safety tools.",
     images: ["/logo.png"],
   },
   icons: {
     icon: "/logo.png",
-    apple: "/logo.png",
+    apple: "/apple-touch-icon.png",
   },
 };
 

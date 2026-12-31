@@ -111,7 +111,7 @@ export default function HotelsPage() {
                     {Array(star).fill(0).map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
                     ))}
-                    <span className="ml-1">{star} Stars</span>
+                    <span className="ml-1">{star} {star === 1 ? 'Star' : 'Stars'}</span>
                   </div>
                 </label>
               ))}

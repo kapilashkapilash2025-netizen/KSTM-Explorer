@@ -5,9 +5,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 
 export default function SplashScreen() {
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
+    // Show the splash once per browser session, not on every reload.
+    if (sessionStorage.getItem('splashShown')) return;
+    sessionStorage.setItem('splashShown', '1');
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setShow(true);
     const timer = setTimeout(() => {
       setShow(false);
     }, 2500);
@@ -30,16 +35,16 @@ export default function SplashScreen() {
             className="flex flex-col items-center"
           >
             <div className="w-24 h-24 bg-white p-2 rounded-3xl shadow-2xl mb-6 overflow-hidden">
-              <Image src="/logo.png" alt="Logo" width={96} height={96} className="w-full h-full object-cover rounded-2xl" />
+              <Image src="/logo.png" alt="Tourist Travel Helper logo" width={96} height={96} className="w-full h-full object-cover rounded-2xl" />
             </div>
-            <h1 className="text-3xl font-bold tracking-tight mb-2">Sri Lanka Travel Guide</h1>
+            <h1 className="text-3xl font-bold tracking-tight mb-2">Tourist Travel Helper</h1>
             <p className="text-white opacity-80 text-sm">Smart Tourism Assistant</p>
           </motion.div>
 
           <div className="absolute bottom-12 flex flex-col items-center gap-4">
             <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
             <div className="text-center space-y-1">
-              <p className="text-[10px] font-semibold tracking-widest uppercase opacity-70">Sri Lanka Travel Explorer</p>
+              <p className="text-[10px] font-semibold tracking-widest uppercase opacity-70">Tourist Travel Helper</p>
               <p className="text-xs font-bold tracking-wide uppercase opacity-90">Smart Tourism Assistant</p>
             </div>
           </div>

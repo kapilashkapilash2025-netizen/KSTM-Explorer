@@ -41,10 +41,10 @@ export default function Sidebar() {
       <div className="p-6 border-b border-border">
         <Link href="/" className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center">
-            <Image src="/logo.png" alt="Sri Lanka Tourist Explorer" width={32} height={32} className="w-full h-full object-cover" />
+            <Image src="/logo.png" alt="Tourist Travel Helper logo" width={32} height={32} className="w-full h-full object-cover" />
           </div>
           <span className="font-bold text-lg text-foreground leading-tight">
-            Sri Lanka<br />Travel Explorer
+            Tourist<br />Travel Helper
           </span>
         </Link>
       </div>

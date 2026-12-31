@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full">
       <SectionHeader 
-        title="About Sri Lanka Travel Explorer" 
+        title="About Tourist Travel Helper" 
       />
 
       <div className="space-y-8 mt-8">
@@ -18,9 +18,9 @@ export default function AboutPage() {
         {/* Main Intro */}
         <div className="bg-card rounded-3xl p-8 sm:p-10 border border-border shadow-sm text-center">
           <div className="w-32 h-32 rounded-full overflow-hidden flex items-center justify-center mx-auto mb-6 shadow-xl border-4 border-white">
-            <Image src="/logo.png" alt="Sri Lanka Tourist Explorer" width={128} height={128} className="w-full h-full object-cover" />
+            <Image src="/logo.png" alt="Tourist Travel Helper logo" width={128} height={128} className="w-full h-full object-cover" />
           </div>
-          <h2 className="text-3xl font-bold text-foreground mb-4">Sri Lanka Travel Explorer</h2>
+          <h2 className="text-3xl font-bold text-foreground mb-4">Tourist Travel Helper</h2>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto">
             A comprehensive digital tourism platform designed to help visitors discover, plan, and experience the unparalleled beauty of Sri Lanka safely and efficiently.
           </p>

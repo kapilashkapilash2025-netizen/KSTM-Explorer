@@ -244,7 +244,7 @@ export default function EmergencyPage() {
                         <Icon className="w-6 h-6" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-foreground text-base mb-1 truncate">{contact.title}</h4>
+                        <h4 className="font-bold text-foreground text-base mb-1 break-words">{contact.title}</h4>
                         <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{contact.description}</p>
                         <div className="flex flex-wrap gap-2">
                           <a
@@ -304,7 +304,7 @@ export default function EmergencyPage() {
                   <X className="w-4 h-4" />
                 </button>
                 <div className="w-16 h-16 bg-card rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg overflow-hidden border-2 border-white/50">
-                  <Image src="/logo.png" alt="Logo" width={64} height={64} className="w-full h-full object-cover" />
+                  <Image src="/logo.png" alt="Tourist Travel Helper logo" width={64} height={64} className="w-full h-full object-cover" />
                 </div>
                 <h2 className="text-2xl font-bold">Emergency Request</h2>
               </div>

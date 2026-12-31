@@ -55,7 +55,7 @@ export default function HotelCard({ hotel }: HotelCardProps) {
         <div className="absolute top-3 right-3 flex gap-2">
           <button 
             onClick={toggleFavourite}
-            className="w-8 h-8 rounded-full bg-white/90 backdrop-blur flex items-center justify-center text-foreground hover:text-red-500 hover:bg-card transition-all shadow-sm"
+            className="w-8 h-8 rounded-full bg-card/90 backdrop-blur border border-border flex items-center justify-center text-foreground hover:text-red-500 transition-all shadow-sm"
           >
             <Heart className={`w-4 h-4 ${isFavourite ? 'fill-red-500 text-red-500' : ''}`} />
           </button>

@@ -3,6 +3,7 @@
 import { directionsUrl } from '@/lib/maps';
 import React, { useEffect, useMemo, useState } from 'react';
 import SectionHeader from '@/components/common/SectionHeader';
+import SriLankaMap from '@/components/places/SriLankaMap';
 import { provinces } from '@/data/provinces';
 import { PlaceCategory, SmartTripPlan, TripType, BudgetType } from '@/lib/types';
 import { generateTripPlan } from '@/lib/tripEngine';
@@ -27,20 +28,6 @@ import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import Image from 'next/image';
 
-declare global {
-  interface Window {
-    google?: {
-      maps?: {
-        Map: new (el: HTMLElement, opts: Record<string, unknown>) => {
-          setCenter: (latLng: { lat: number; lng: number }) => void;
-          setZoom: (zoom: number) => void;
-        };
-        Marker: new (opts: Record<string, unknown>) => unknown;
-        TrafficLayer: new () => { setMap: (map: unknown | null) => void };
-      };
-    };
-  }
-}
 
 const interestsList: PlaceCategory[] = ['Nature', 'Beach', 'Culture', 'Wildlife', 'Adventure', 'Religious', 'City'];
 
@@ -56,6 +43,10 @@ export default function TripPlannerPage() {
   const [budget, setBudget] = useState<BudgetType>('Medium');
 
   const [generatedPlan, setGeneratedPlan] = useState<SmartTripPlan | null>(null);
+  const tripPlaces = useMemo(
+    () => (generatedPlan ? generatedPlan.itinerary.flatMap((d) => d.places) : []),
+    [generatedPlan]
+  );
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -66,11 +57,6 @@ export default function TripPlannerPage() {
   }, []);
 
   const [weatherText, setWeatherText] = useState('Checking weather...');
-  const [isTrafficEnabled, setIsTrafficEnabled] = useState(true);
-  const [mapReady, setMapReady] = useState(false);
-
-  const hasMapsKey = Boolean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY);
-
   useEffect(() => {
     const fetchWeather = async () => {
       try {
@@ -92,52 +78,6 @@ export default function TripPlannerPage() {
     fetchWeather();
   }, []);
 
-  useEffect(() => {
-    if (!hasMapsKey) return;
-
-    const scriptId = 'google-maps-script';
-    if (document.getElementById(scriptId)) {
-      initMap();
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.id = scriptId;
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}`;
-    script.async = true;
-    script.defer = true;
-    script.onload = initMap;
-    document.body.appendChild(script);
-
-    function initMap() {
-      const mapEl = document.getElementById('ai-trip-map');
-      if (!mapEl || !window.google?.maps) return;
-
-      const map = new window.google.maps.Map(mapEl, {
-        center: { lat: 7.8731, lng: 80.7718 },
-        zoom: 7,
-        mapTypeControl: false,
-        streetViewControl: false,
-        fullscreenControl: true,
-      });
-
-      new window.google.maps.Marker({
-        position: { lat: 6.9271, lng: 79.8612 },
-        map,
-        title: 'Start Hub - Colombo',
-      });
-
-      new window.google.maps.Marker({
-        position: { lat: 7.2906, lng: 80.6337 },
-        map,
-        title: 'Destination Hub - Kandy',
-      });
-
-      const traffic = new window.google.maps.TrafficLayer();
-      if (isTrafficEnabled) traffic.setMap(map);
-      setMapReady(true);
-    }
-  }, [hasMapsKey, isTrafficEnabled]);
 
   const toggleInterest = (interest: PlaceCategory) => {
     setSelectedInterests((prev) =>
@@ -337,15 +277,8 @@ export default function TripPlannerPage() {
               <h3 className="font-bold text-foreground flex items-center gap-2">
                 <CloudSun className="w-4 h-4 text-primary-700" /> Live Conditions
               </h3>
-              <button
-                onClick={() => setIsTrafficEnabled((v) => !v)}
-                className="text-xs px-2 py-1 rounded-full border border-primary-200 text-primary-700"
-              >
-                Traffic: {isTrafficEnabled ? 'ON' : 'OFF'}
-              </button>
             </div>
             <p className="text-sm text-muted-foreground">{weatherText}</p>
-            <p className="text-xs text-muted-foreground">Traffic layer is available when Google Maps key is configured.</p>
           </div>
         </div>
 
@@ -353,21 +286,16 @@ export default function TripPlannerPage() {
           <div className="bg-card rounded-3xl border border-border shadow-sm overflow-hidden">
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h3 className="font-bold text-foreground flex items-center gap-2">
-                <Route className="w-4 h-4 text-primary-700" /> Live Map & Route View
+                <Route className="w-4 h-4 text-primary-700" /> Trip Map
               </h3>
-              <span className="text-xs text-muted-foreground">Google Maps API</span>
+              <span className="text-xs text-muted-foreground">OpenStreetMap</span>
             </div>
-            {hasMapsKey ? (
-              <div id="ai-trip-map" className="h-[280px] sm:h-[340px] w-full bg-muted" />
-            ) : (
-              <div className="h-[280px] sm:h-[340px] flex items-center justify-center bg-muted text-center p-6">
-                <div>
-                  <p className="font-semibold text-foreground">Map is ready to integrate</p>
-                  <p className="text-sm text-muted-foreground mt-1">Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` in `.env.local` to load live map, routes, and traffic layer.</p>
-                </div>
-              </div>
+            <div className="h-[340px] sm:h-[420px] w-full">
+              <SriLankaMap className="h-full min-h-0 border-0 rounded-none shadow-none" places={tripPlaces} />
+            </div>
+            {!generatedPlan && (
+              <p className="text-xs text-muted-foreground px-4 py-3">Generate a plan to see its stops on the map.</p>
             )}
-            {hasMapsKey && !mapReady && <p className="text-xs text-muted-foreground px-4 pb-3">Loading map...</p>}
           </div>
 
           <AnimatePresence mode="wait">
