@@ -39,14 +39,15 @@ export default function Home() {
       
       {/* Hero Section - Friendly Student Style */}
       <div className="hero-banner bg-gradient-to-r from-[#045a7b] via-[#0077a3] to-[#0096c7] rounded-3xl p-8 sm:p-12 mb-8 text-white relative overflow-hidden shadow-xl">
-        <div className="relative z-10 max-w-2xl">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden mb-6 bg-white/10 backdrop-blur-sm border border-primary-300/40 p-2"
+            className="w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 shrink-0 md:order-last rounded-3xl overflow-hidden bg-white/10 backdrop-blur-sm border border-primary-300/40 p-2"
           >
             <Image src="/logo.png" alt="Tourist Travel Helper logo" width={192} height={192} className="w-full h-full object-contain rounded-2xl" />
           </motion.div>
+          <div className="max-w-2xl">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -79,6 +80,7 @@ export default function Home() {
               {t('discoverPlaces')}
             </button>
           </motion.div>
+          </div>
         </div>
         
         {/* Decorative background elements */}
