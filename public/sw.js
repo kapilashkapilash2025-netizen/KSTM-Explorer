@@ -1,5 +1,5 @@
 // Offline support: pages are fetched fresh when online and served from cache when not.
-const CACHE = 'travel-explorer-v3';
+const CACHE = 'travel-explorer-v4';
 const PAGES = ['/', '/places/', '/hotels/', '/provinces/', '/visitor-guide/', '/emergency/'];
 
 self.addEventListener('install', (event) => {
