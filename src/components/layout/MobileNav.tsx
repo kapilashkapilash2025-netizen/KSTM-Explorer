@@ -55,10 +55,10 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <div className="p-4 border-b border-border flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2" onClick={onClose}>
             <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center">
-              <Image src="/logo.png" alt="Sri Lanka Tourist Explorer" width={32} height={32} className="w-full h-full object-cover" />
+              <Image src="/logo.png" alt="Tourist Travel Helper logo" width={32} height={32} className="w-full h-full object-cover" />
             </div>
             <span className="font-bold text-lg text-primary-900 leading-tight">
-              Travel Explorer
+              Travel Helper
             </span>
           </Link>
           <button onClick={onClose} className="p-2 text-muted-foreground hover:bg-muted rounded-lg">

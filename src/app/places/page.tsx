@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { places } from '@/data/places';
 import { provinces } from '@/data/provinces';
@@ -38,6 +38,14 @@ function PlacesBrowser({ initialQuery, initialProvince }: { initialQuery: string
   const [selectedCategory, setSelectedCategory] = useState<PlaceCategory | 'All'>('All');
   const [sortBy, setSortBy] = useState<'rating' | 'name'>('rating');
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedPlace(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
 
   const filteredPlaces = sortPlaces(
@@ -91,7 +99,7 @@ function PlacesBrowser({ initialQuery, initialProvince }: { initialQuery: string
           <select 
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'rating' | 'name')}
-            className="px-4 py-3 bg-muted border border-border rounded-xl text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary-500 min-w-[140px]"
+            className="shrink-0 px-4 py-3 bg-muted border border-border rounded-xl text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary-500 min-w-[140px]"
           >
             <option value="rating">Featured</option>
             <option value="name">Sort by Name</option>
@@ -117,7 +125,7 @@ function PlacesBrowser({ initialQuery, initialProvince }: { initialQuery: string
       {/* Results Count */}
       <div className="mb-6 flex items-center gap-2 text-sm text-muted-foreground font-medium">
         <Filter className="w-4 h-4" />
-        Showing {filteredPlaces.length} places
+        Showing {filteredPlaces.length} {filteredPlaces.length === 1 ? 'place' : 'places'}
       </div>
 
       {/* Content Area */}

@@ -1,4 +1,4 @@
-# Sri Lanka Travel Explorer
+# Tourist Travel Helper
 
 ## Description
 A smart Sri Lanka tourism assistant platform for discovering places, hotels, trip planning, favourites, dashboard, emergency contacts and tourist safety tools. 

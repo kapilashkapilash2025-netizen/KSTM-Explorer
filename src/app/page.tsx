@@ -43,9 +43,9 @@ export default function Home() {
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-16 h-16 rounded-xl overflow-hidden mb-6 bg-white/10 backdrop-blur-sm border border-primary-300/40 p-1"
+            className="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden mb-6 bg-white/10 backdrop-blur-sm border border-primary-300/40 p-2"
           >
-            <Image src="/logo.png" alt="Logo" width={64} height={64} className="w-full h-full object-cover rounded-lg" />
+            <Image src="/logo.png" alt="Tourist Travel Helper logo" width={192} height={192} className="w-full h-full object-contain rounded-2xl" />
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}

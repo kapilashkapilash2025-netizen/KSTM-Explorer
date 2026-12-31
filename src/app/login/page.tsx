@@ -76,10 +76,10 @@ export default function LoginPage() {
       <div className="w-full max-w-md bg-card p-8 rounded-3xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] border border-border">
         <div className="text-center mb-8">
           <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center mx-auto mb-4 shadow-xl border-4 border-white">
-            <Image src="/logo.png" alt="Sri Lanka Tourist Explorer" width={96} height={96} className="w-full h-full object-cover" />
+            <Image src="/logo.png" alt="Tourist Travel Helper logo" width={96} height={96} className="w-full h-full object-cover" />
           </div>
           <h1 className="text-2xl font-bold text-foreground">Welcome Back</h1>
-          <p className="text-muted-foreground text-sm mt-1">Sign in to your Travel Explorer account</p>
+          <p className="text-muted-foreground text-sm mt-1">Sign in to your Travel Helper account</p>
         </div>
 
         {error && (

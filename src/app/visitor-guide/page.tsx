@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Calendar, ExternalLink, Info, Phone, Route } from 'lucide-react';
 
-export const metadata = { title: 'Visitor Guide | Sri Lanka Travel Explorer' };
+export const metadata = { title: 'Visitor Guide | Tourist Travel Helper' };
 
 const officialLinks = [
   { label: 'Visa / ETA application', href: 'https://eta.gov.lk', note: 'Check current visa rules and fees before you travel.' },

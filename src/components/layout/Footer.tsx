@@ -11,10 +11,10 @@ export default function Footer() {
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center">
-                <Image src="/logo.png" alt="Sri Lanka Tourist Explorer" width={32} height={32} className="w-full h-full object-cover" />
+                <Image src="/logo.png" alt="Tourist Travel Helper logo" width={32} height={32} className="w-full h-full object-cover" />
               </div>
               <span className="font-bold text-lg text-primary-900 leading-tight">
-                Sri Lanka<br />Travel Explorer
+                Tourist<br />Travel Helper
               </span>
             </Link>
             <p className="text-muted-foreground text-sm">
@@ -60,7 +60,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Sri Lanka Travel Explorer. All rights reserved.
+            &copy; {new Date().getFullYear()} Tourist Travel Helper. All rights reserved.
           </p>
           <div className="flex space-x-6 text-sm text-muted-foreground">
             <span>Comprehensive Travel Information</span>
